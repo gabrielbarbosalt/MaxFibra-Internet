@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relatório Analítico de Big Data | MaxFibra Manaus</title>
+    <style>
+        body {
+            background-color: #0a0e17;
+            color: #f8fafc;
+            font-family: 'Outfit', sans-serif;
+            margin: 0;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        .header {
+            border-bottom: 2px solid #1e293b;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+        .header h1 {
+            font-size: 28px;
+            margin: 0;
+            font-weight: 800;
+            background: linear-gradient(135deg, #00d2ff 0%, #9d4edd 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .header p {
+            color: #94a3b8;
+            margin: 5px 0 0 0;
+            font-size: 14px;
+        }
+        .kpis {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 35px;
+        }
+        .kpi-card {
+            background-color: #131b2e;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+        }
+        .kpi-label {
+            font-size: 12px;
+            color: #94a3b8;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .kpi-value {
+            font-size: 28px;
+            font-weight: 800;
+            margin-top: 8px;
+            color: #00d2ff;
+        }
+        .grid-plots {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-bottom: 35px;
+        }
+        @media (max-width: 768px) {
+            .grid-plots {
+                grid-template-columns: 1fr;
+            }
+        }
+        .plot-card {
+            background-color: #131b2e;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .plot-card h3 {
+            margin: 0 0 15px 0;
+            font-size: 16px;
+            align-self: flex-start;
+            color: #f8fafc;
+            border-left: 3px solid #00d2ff;
+            padding-left: 10px;
+        }
+        .plot-img {
+            max-width: 100%;
+            border-radius: 8px;
+            height: auto;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .section-insights {
+            background: linear-gradient(135deg, #131b2e 0%, #1e293f 100%);
+            border: 1px solid rgba(0, 210, 255, 0.2);
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+        .section-insights h2 {
+            margin-top: 0;
+            color: #00d2ff;
+            font-size: 20px;
+            font-weight: 700;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        .insight-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .insight-item {
+            margin-bottom: 18px;
+            padding-left: 28px;
+            position: relative;
+            font-size: 15px;
+            color: #e2e8f0;
+        }
+        .insight-item::before {
+            content: "💡";
+            position: absolute;
+            left: 0;
+            top: 0;
+        }
+        .recom-item {
+            margin-bottom: 12px;
+            padding-left: 28px;
+            position: relative;
+            font-size: 15px;
+            color: #e2e8f0;
+        }
+        .recom-item::before {
+            content: "🎯";
+            position: absolute;
+            left: 0;
+            top: 0;
+        }
+        .footer-info {
+            text-align: center;
+            color: #64748b;
+            font-size: 12px;
+            margin-top: 50px;
+            border-top: 1px solid #1e293b;
+            padding-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>Dashboard Estatístico de Big Data</h1>
+        <p>Dados de análise extraídos de: <strong>Banco de Dados SQLite (Local)</strong> | Processado via Python & Pandas</p>
+    </div>
+
+    <!-- KPIs -->
+    <div class="kpis">
+        <div class="kpi-card">
+            <div class="kpi-label">Volume de Contratações</div>
+            <div class="kpi-value">1</div>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-label">Faturamento Recorrente Mensal</div>
+            <div class="kpi-value">R$ 119.90</div>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-label">Média Geral de Satisfação</div>
+            <div class="kpi-value">5.00 / 5.0</div>
+        </div>
+    </div>
+
+    <!-- Gráficos Gerados em Python -->
+    <div class="grid-plots">
+        <div class="plot-card">
+            <h3>Faturamento Total por Plano</h3>
+            <img class="plot-img" src="assets/plots/revenue_by_plan.png" alt="Faturamento por Plano">
+        </div>
+        <div class="plot-card">
+            <h3>Média de Satisfação por Plano</h3>
+            <img class="plot-img" src="assets/plots/satisfaction_by_plan.png" alt="Satisfação por Plano">
+        </div>
+        <div class="plot-card">
+            <h3>Distribuição de Clientes por Bairro</h3>
+            <img class="plot-img" src="assets/plots/subscriptions_by_bairro.png" alt="Clientes por Bairro">
+        </div>
+        <div class="plot-card">
+            <h3>Mapa de Calor: Uso Principal vs. Plano Escolhido</h3>
+            <img class="plot-img" src="assets/plots/use_by_plan.png" alt="Uso vs Plano">
+        </div>
+    </div>
+
+    <!-- Insights do Processamento de Dados (Conclusões Acadêmicas) -->
+    <div class="section-insights">
+        <h2>📊 Insights de Big Data Extraídos</h2>
+        <ul class="insight-list">
+            <li class="insight-item"><strong>Foco de Rentabilidade:</strong> O bairro <strong>Centro</strong> é o campeão em receita acumulada para a MaxFibra Manaus, gerando R$ 119.90 mensais. Investir em expansão de rede secundária e panfletagem neste bairro garantirá alta taxa de conversão.</li>
+        </ul>
+    </div>
+
+    <!-- Recomendações Estratégicas para o Negócio -->
+    <div class="section-insights" style="border-color: rgba(157, 78, 221, 0.25);">
+        <h2 style="color: #9d4edd;">🎯 Recomendações de Otimização de Ofertas</h2>
+        <ul class="insight-list">
+            <li class="recom-item">Ajustar o preço do plano 'Max Light 50 Mega' ou aumentar sua franquia de dados de 200GB para 300GB, visto que limites de franquia reduzem a satisfação geral do cliente.</li><li class="recom-item">Promover vendas casadas (Up-sell) para clientes de planos básicos em bairros de classe média/alta que utilizam internet para 'Streaming', sugerindo a migração para o plano 'Max Gamer 500 Mega'.</li><li class="recom-item">Implementar campanhas de marketing geolocalizadas em Manaus com ofertas agressivas nos bairros com menor adesão, aproveitando a capacidade instalada da rede.</li>
+        </ul>
+    </div>
+
+    <div class="footer-info">
+        Relatório dinâmico gerado automaticamente. Projeto Integrador de Big Data - MaxFibra Manaus.
+    </div>
+
+</body>
+</html>
